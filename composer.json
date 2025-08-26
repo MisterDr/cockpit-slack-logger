@@ -1,0 +1,20 @@
+{
+    "name": "cockpit/slack-logger",
+    "description": "Simplified Slack logging addon for Cockpit CMS",
+    "type": "cockpit-addon",
+    "keywords": ["cockpit", "cms", "slack", "logging", "notifications"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Djenad Razic"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SlackLogger\\": "src/"
+        }
+    }
+}

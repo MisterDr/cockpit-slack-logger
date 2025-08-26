@@ -1,0 +1,7 @@
+# Example configuration for SlackLogger addon
+# Copy this to your main Cockpit config/config.yaml and modify as needed
+
+slacklogger:
+  enabled: true
+  webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+  channel: "#general"  # Optional: Override default channel
