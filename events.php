@@ -109,6 +109,14 @@ $app->on('content.item.remove', function ($modelName, $item, $collection) use ($
 // User authentication events
 $app->on('app.user.login', function ($user) use ($app) {
   error_log('SlackLogger - app.user.login triggered');
+  
+  // Check if user login logging is enabled
+  $settings = $app->module('slacklogger')->getSettings();
+  if (!isset($settings['log_user_logins']) || !$settings['log_user_logins']) {
+    error_log('SlackLogger - user login logging is disabled');
+    return;
+  }
+  
   $message = "👤 User logged in";
   $app->module('slacklogger')->sendToSlack($message, [
     'user' => $user['user'] ?? $user['name'] ?? 'Unknown',

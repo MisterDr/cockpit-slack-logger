@@ -39,6 +39,14 @@
                     </div>
 
                     <div v-if="settings.enabled" class="kiss-margin">
+                        <label><?= t('Log User Logins') ?></label>
+                        <field-boolean v-model="settings.log_user_logins"></field-boolean>
+                        <div class="kiss-color-muted kiss-size-small kiss-margin-small-top">
+                            <?= t('Send notifications to Slack when users log in') ?>
+                        </div>
+                    </div>
+
+                    <div v-if="settings.enabled" class="kiss-margin">
                         <label><?= t('Monitor Collections') ?></label>
                         <div class="kiss-color-muted kiss-size-small kiss-margin-small-bottom">
                             <?= t('Select which collections/singletons to monitor. Leave empty to monitor all.') ?>
@@ -91,6 +99,7 @@
                             enabled: false,
                             webhook_url: '',
                             channel: '',
+                            log_user_logins: true,
                             monitored_collections: {}
                         }, <?= json_encode($settings, JSON_NUMERIC_CHECK) ?> || {}),
                         collections: <?= json_encode($collections ?? [], JSON_NUMERIC_CHECK) ?>,

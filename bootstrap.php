@@ -135,6 +135,7 @@ $this->module('slacklogger')->extend([
       'enabled' => false,
       'webhook_url' => '',
       'channel' => '',
+      'log_user_logins' => true,
       'monitored_collections' => (object)[]
     ];
     
